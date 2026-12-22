@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f5f0e8;
+  --color-ivory-deep: #ede5d8;
+  --color-beige: #d9c7ae;
+  --color-sage: #b9c5b5;
+  --color-lavender: #c6b8d8;
+  --color-gold: #b99a72;
+  --color-ink: #2c2620;
+  --color-ink-soft: #5c5349;
+  --color-ink-muted: #84786b;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 5%, rgba(217, 199, 174, 0.35), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 18%, rgba(198, 184, 216, 0.22), transparent 55%),
+      radial-gradient(ellipse 70% 55% at 50% 60%, rgba(185, 197, 181, 0.18), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 80% 92%, rgba(217, 199, 174, 0.28), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle paper grain overlay for editorial dream journal feel */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.glass-panel {
+  background: rgba(245, 240, 232, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(185, 154, 114, 0.22);
+}
+
+.glass-card {
+  background: rgba(255, 253, 249, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 199, 174, 0.45);
+  box-shadow:
+    0 20px 50px -28px rgba(44, 38, 32, 0.18),
+    0 4px 18px -10px rgba(44, 38, 32, 0.08);
+}
+
+.glass-card-active {
+  box-shadow:
+    0 32px 70px -24px rgba(44, 38, 32, 0.26),
+    0 0 0 1.5px rgba(185, 154, 114, 0.65);
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ede5d8;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7b49b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b99a72;
+}
+
+/* Subtle shimmer for loading skeleton */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(120deg, #ede5d8 0%, #f5f0e8 50%, #e4d8c6 100%);
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
